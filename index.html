@@ -1,0 +1,625 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Backend Developer Roadmap</title>
+<style>
+:root {
+  --bg:#0b1120; --card:#151f32; --text:#edf2fc;
+  --muted:#9baac0; --accent:#38bdf8; --line:#29374d;
+  --green:#34d399;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;line-height:1.6;
+}
+header{
+  padding:40px 7%;background:linear-gradient(120deg,#142a46,#123b51);
+  border-bottom:1px solid var(--line);
+}
+h1{font-size:clamp(27px,4vw,42px);margin:5px 0}
+h2{font-size:23px;margin-top:0}
+h3{font-size:17px;margin-bottom:8px}
+p{color:var(--muted)}
+.container{max-width:1250px;margin:auto;padding:25px 5%}
+.eyebrow{color:var(--accent);font-weight:bold;letter-spacing:2px}
+.stats{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+ gap:14px;margin-top:25px;
+}
+.stat,.card,.phase{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:12px;padding:18px;
+}
+.stat strong{display:block;font-size:27px;color:var(--green)}
+.progress-bg{
+ background:#29374d;height:10px;border-radius:10px;overflow:hidden;
+ margin:12px 0;
+}
+.progress-fill{height:100%;width:0;background:var(--green);transition:.3s}
+button{
+ border:1px solid var(--line);background:#1e3b55;color:white;
+ padding:10px 16px;border-radius:8px;cursor:pointer;
+}
+button:hover{background:#285576}
+.controls{
+ display:flex;gap:10px;flex-wrap:wrap;margin:20px 0;
+}
+input[type=search]{
+ background:var(--card);color:white;border:1px solid var(--line);
+ padding:12px;border-radius:8px;flex:1;min-width:220px;
+}
+.phase{margin:18px 0}
+.phase-title{
+ display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.tag{
+ display:inline-block;padding:3px 9px;border-radius:20px;
+ background:#153b50;color:#7dd3fc;font-size:12px;
+}
+.task{
+ display:flex;align-items:flex-start;gap:10px;
+ padding:9px 0;border-bottom:1px solid var(--line);
+ color:var(--muted);
+}
+.task:last-child{border:0}
+.task input{margin-top:6px;accent-color:var(--green)}
+.task:has(input:checked){color:var(--green)}
+details{
+ margin:10px 0;padding:13px;background:#101a2a;
+ border-radius:8px;border:1px solid var(--line);
+}
+summary{cursor:pointer;font-weight:bold}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:15px;
+}
+ul{padding-left:20px;color:var(--muted)}
+li{margin:7px 0}
+footer{text-align:center;padding:30px;color:var(--muted)}
+@media print{
+ body{background:white;color:#111}
+ .card,.phase,.stat{background:white;color:#111;border:1px solid #aaa}
+ p,.task,ul{color:#333}
+ button,.controls{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="eyebrow">YOUR SOFTWARE ENGINEERING JOURNEY</div>
+ <h1>Python Backend Developer Roadmap</h1>
+ <p>Complete preparation for Backend Developer & Software Developer roles.</p>
+ <div class="stats">
+  <div class="stat"><strong>36</strong>Weeks</div>
+  <div class="stat"><strong>216</strong>Study hours</div>
+  <div class="stat"><strong>6</strong>Days per week</div>
+  <div class="stat"><strong>3</strong>Major projects</div>
+ </div>
+</header>
+
+<main class="container">
+
+<section class="card">
+ <h2>Your overall progress</h2>
+ <strong id="percentage">0% completed</strong>
+ <div class="progress-bg"><div class="progress-fill" id="overall"></div></div>
+ <span id="count">0 of 0 topics completed</span>
+ <div class="controls">
+  <button onclick="window.print()">Print roadmap</button>
+  <button onclick="resetProgress()">Reset progress</button>
+ </div>
+</section>
+
+<h2 style="margin-top:35px">01. Complete learning roadmap</h2>
+<p>Complete each topic and its practical task before moving to the next phase.</p>
+
+<div id="roadmap"></div>
+
+<h2 style="margin-top:40px">02. Software engineering fundamentals</h2>
+<div class="grid">
+ <div class="card">
+  <h3>Operating Systems</h3>
+  <ul>
+   <li>Process vs Thread</li>
+   <li>Multitasking and concurrency</li>
+   <li>Memory management</li>
+   <li>Stack vs Heap</li>
+   <li>Deadlocks</li>
+   <li>Linux basics and commands</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h3>Computer Networks</h3>
+  <ul>
+   <li>OSI and TCP/IP models</li>
+   <li>HTTP vs HTTPS</li>
+   <li>DNS and IP addresses</li>
+   <li>TCP vs UDP</li>
+   <li>Ports and sockets</li>
+   <li>Request-response lifecycle</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h3>Software Engineering</h3>
+  <ul>
+   <li>SDLC</li>
+   <li>Agile and Scrum</li>
+   <li>Waterfall model</li>
+   <li>Clean code principles</li>
+   <li>SOLID principles</li>
+   <li>Design patterns basics</li>
+   <li>Code reviews</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h3>Developer Tools</h3>
+  <ul>
+   <li>VS Code</li>
+   <li>Git and GitHub</li>
+   <li>Postman</li>
+   <li>Virtual environments</li>
+   <li>pip and requirements.txt</li>
+   <li>Linux terminal basics</li>
+   <li>Docker fundamentals</li>
+  </ul>
+ </div>
+</div>
+
+<h2 style="margin-top:40px">03. Interview preparation bank</h2>
+<p>Practice explaining answers in your own words. These are representative questions, not an exhaustive list.</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>Python Interview Questions</h3>
+<details><summary>What is Python?</summary><p>A high-level, general-purpose programming language with dynamic typing and automatic memory management.</p></details>
+<details><summary>List vs Tuple?</summary><p>Lists are mutable; tuples are immutable.</p></details>
+<details><summary>What is a Dictionary?</summary><p>A key-value data structure.</p></details>
+<details><summary>What is a Generator?</summary><p>A function or expression that produces values lazily using yield.</p></details>
+<details><summary>What is a Decorator?</summary><p>A callable that wraps another callable to extend its behaviour.</p></details>
+<details><summary>What is GIL?</summary><p>Global Interpreter Lock in standard CPython builds; it affects parallel execution of Python bytecode in threads.</p></details>
+<details><summary>Shallow vs Deep Copy?</summary><p>Shallow copy shares nested objects; deep copy recursively copies nested objects.</p></details>
+<details><summary>What are *args and **kwargs?</summary><p>They collect variable positional and keyword arguments.</p></details>
+</div>
+
+<div class="card">
+<h3>OOP Questions</h3>
+<details><summary>What is OOP?</summary><p>Programming based on objects containing data and behaviour.</p></details>
+<details><summary>Four pillars of OOP?</summary><p>Encapsulation, abstraction, inheritance and polymorphism.</p></details>
+<details><summary>Class vs Object?</summary><p>A class defines a structure; an object is an instance of that class.</p></details>
+<details><summary>What is Inheritance?</summary><p>A class can reuse and extend another class's behaviour.</p></details>
+<details><summary>What is Polymorphism?</summary><p>Different objects can provide a common interface with different behaviour.</p></details>
+<details><summary>What is Method Overriding?</summary><p>A child class provides its own implementation of an inherited method.</p></details>
+<details><summary>What is SOLID?</summary><p>Five principles for maintainable object-oriented design.</p></details>
+</div>
+
+<div class="card">
+<h3>DSA Questions</h3>
+<details><summary>What is Big O?</summary><p>A way to describe how algorithm resource requirements grow with input size.</p></details>
+<details><summary>Array vs Linked List?</summary><p>Arrays offer indexed access; linked lists use connected nodes.</p></details>
+<details><summary>Stack vs Queue?</summary><p>Stack uses LIFO; Queue uses FIFO.</p></details>
+<details><summary>What is Hashing?</summary><p>Mapping keys to hash values for efficient lookup.</p></details>
+<details><summary>What is Binary Search?</summary><p>Searching a sorted collection by repeatedly halving the search range.</p></details>
+<details><summary>BFS vs DFS?</summary><p>BFS explores level by level; DFS explores deeper paths first.</p></details>
+<details><summary>What is Recursion?</summary><p>A function calls itself with a base case to stop.</p></details>
+</div>
+
+<div class="card">
+<h3>Database & SQL</h3>
+<details><summary>Primary Key vs Foreign Key?</summary><p>Primary key uniquely identifies a row; foreign key references a key in another table.</p></details>
+<details><summary>What are Joins?</summary><p>INNER, LEFT, RIGHT and FULL joins combine related records.</p></details>
+<details><summary>What is Normalization?</summary><p>Structuring relational data to reduce redundancy and anomalies.</p></details>
+<details><summary>What is an Index?</summary><p>A data structure that speeds up reads but adds storage and write overhead.</p></details>
+<details><summary>What is a Transaction?</summary><p>A logical unit of work with ACID properties.</p></details>
+<details><summary>DELETE vs TRUNCATE vs DROP?</summary><p>DELETE removes selected rows; TRUNCATE empties a table; DROP removes the table itself.</p></details>
+</div>
+
+<div class="card">
+<h3>Django & REST API</h3>
+<details><summary>What is Django?</summary><p>A Python web framework following an MVT architecture.</p></details>
+<details><summary>What is ORM?</summary><p>Object Relational Mapping lets developers work with database records using Python objects.</p></details>
+<details><summary>What is Middleware?</summary><p>A component that processes requests and responses globally.</p></details>
+<details><summary>What is REST?</summary><p>An architectural style for networked APIs based on resources and HTTP semantics.</p></details>
+<details><summary>GET vs POST vs PUT vs PATCH?</summary><p>GET retrieves; POST submits or creates; PUT replaces; PATCH partially updates.</p></details>
+<details><summary>What is JWT?</summary><p>A token format used to carry signed claims, often used in authentication systems.</p></details>
+<details><summary>What are Serializers?</summary><p>They convert complex data into representations and validate incoming data.</p></details>
+<details><summary>What is CORS?</summary><p>A browser security mechanism controlling cross-origin requests.</p></details>
+</div>
+
+<div class="card">
+<h3>Testing, Security & Deployment</h3>
+<details><summary>Unit vs Integration Testing?</summary><p>Unit tests check small isolated components; integration tests check interactions between components.</p></details>
+<details><summary>What is pytest?</summary><p>A Python framework for writing and running tests.</p></details>
+<details><summary>What is SQL Injection?</summary><p>An attack using untrusted input to manipulate SQL queries. Use parameterized queries.</p></details>
+<details><summary>What is CSRF?</summary><p>An attack that tricks a browser into submitting an unwanted authenticated request.</p></details>
+<details><summary>Authentication vs Authorization?</summary><p>Authentication verifies identity; authorization determines permissions.</p></details>
+<details><summary>What is Docker?</summary><p>A platform for packaging applications and their dependencies into containers.</p></details>
+<details><summary>What is CI/CD?</summary><p>Automated build, testing and delivery/deployment workflows.</p></details>
+</div>
+
+</div>
+
+<h2 style="margin-top:40px">04. DSA coding practice checklist</h2>
+<div class="card" id="dsa"></div>
+
+<h2 style="margin-top:40px">05. Portfolio projects</h2>
+<div class="grid">
+ <div class="card">
+  <span class="tag">Beginner</span>
+  <h3>Expense Tracker API</h3>
+  <ul>
+   <li>Python and Django</li>
+   <li>CRUD operations</li>
+   <li>SQLite / PostgreSQL</li>
+   <li>Validation and authentication</li>
+  </ul>
+ </div>
+ <div class="card">
+  <span class="tag">Intermediate</span>
+  <h3>Job Portal Backend</h3>
+  <ul>
+   <li>Employer and applicant roles</li>
+   <li>Job posting and applications</li>
+   <li>Search and filtering</li>
+   <li>Permissions and pagination</li>
+  </ul>
+ </div>
+ <div class="card">
+  <span class="tag">Advanced</span>
+  <h3>Inventory Management API</h3>
+  <ul>
+   <li>Product and stock management</li>
+   <li>Sales and transactions</li>
+   <li>Database relationships</li>
+   <li>Reports and analytics</li>
+  </ul>
+ </div>
+</div>
+
+<h2 style="margin-top:40px">06. Job readiness checklist</h2>
+<div class="card" id="career"></div>
+
+<h2 style="margin-top:40px">07. Daily one-hour routine</h2>
+<div class="grid">
+ <div class="card"><h3>10 minutes</h3><p>Revision and recall yesterday's concepts.</p></div>
+ <div class="card"><h3>20 minutes</h3><p>Learn one new concept.</p></div>
+ <div class="card"><h3>20 minutes</h3><p>Independent coding and problem solving.</p></div>
+ <div class="card"><h3>10 minutes</h3><p>Debug, document and explain your solution.</p></div>
+</div>
+
+</main>
+
+<footer>
+ Python Backend Developer Roadmap · Built for consistent learning.<br>
+ Learn → Practice → Build → Test → Explain → Apply.
+</footer>
+
+<script>
+const phases = [
+{
+ title:"Phase 1 – Python Fundamentals",
+ weeks:"Weeks 1–3",
+ topics:[
+ "Variables, data types and type conversion",
+ "Operators and expressions",
+ "Input, output and string formatting",
+ "If, elif and else conditions",
+ "For loops, while loops and loop control",
+ "Lists, tuples, sets and dictionaries",
+ "String methods and slicing",
+ "Functions, parameters, return values and scope",
+ "Lambda, map, filter and comprehensions",
+ "Exceptions and error handling",
+ "File handling and context managers",
+ "Modules, packages, pip and virtual environments",
+ "Practice 20 basic Python problems"
+ ],
+ task:"Build a CLI expense calculator using functions and collections."
+},
+{
+ title:"Phase 2 – OOP and Advanced Python",
+ weeks:"Weeks 4–6",
+ topics:[
+ "Classes, objects and constructors",
+ "Instance, class and static methods",
+ "Encapsulation and abstraction",
+ "Inheritance and polymorphism",
+ "Method overriding and composition",
+ "Instance attributes and class attributes",
+ "Magic methods and properties",
+ "Iterators and generators",
+ "Decorators and closures",
+ "Context managers",
+ "Shallow copy and deep copy",
+ "Mutable vs immutable objects",
+ "Python memory management and garbage collection",
+ "GIL, threading, multiprocessing and async basics",
+ "SOLID principles and clean code"
+ ],
+ task:"Build an object-oriented library management application."
+},
+{
+ title:"Phase 3 – DSA and Problem Solving",
+ weeks:"Weeks 7–11",
+ topics:[
+ "Time and space complexity – Big O",
+ "Arrays and strings",
+ "Two pointers and sliding window",
+ "Hash maps and sets",
+ "Stacks and queues",
+ "Linked lists",
+ "Searching and binary search",
+ "Sorting algorithms",
+ "Recursion and backtracking basics",
+ "Trees and binary search trees",
+ "Tree traversals",
+ "Heaps and priority queues",
+ "Graphs, BFS and DFS",
+ "Greedy and dynamic programming fundamentals",
+ "Solve at least 40–60 problems with explanations"
+ ],
+ task:"Solve problems independently and explain time and space complexity."
+},
+{
+ title:"Phase 4 – SQL and Databases",
+ weeks:"Weeks 12–15",
+ topics:[
+ "Database fundamentals and relational models",
+ "Tables, rows, columns and data types",
+ "CREATE, INSERT, SELECT, UPDATE and DELETE",
+ "WHERE, ORDER BY, GROUP BY and HAVING",
+ "Aggregate and string functions",
+ "INNER, LEFT, RIGHT and FULL joins",
+ "Subqueries and Common Table Expressions",
+ "Primary, foreign and composite keys",
+ "Normalization: 1NF, 2NF and 3NF",
+ "Indexes and query optimization",
+ "Transactions and ACID properties",
+ "Constraints and database relationships",
+ "PostgreSQL installation and practical usage",
+ "Python database connectivity and SQL injection prevention"
+ ],
+ task:"Create a relational database for an inventory and sales application."
+},
+{
+ title:"Phase 5 – Web and Backend Fundamentals",
+ weeks:"Weeks 16–18",
+ topics:[
+ "How the internet works",
+ "Client-server architecture",
+ "Frontend vs backend",
+ "HTTP request and response lifecycle",
+ "HTTP methods and status codes",
+ "Headers, cookies and sessions",
+ "JSON and XML",
+ "REST principles and resource design",
+ "DNS, TCP, TLS and HTTPS",
+ "Synchronous vs asynchronous programming",
+ "Web servers and application servers",
+ "Environment variables and configuration"
+ ],
+ task:"Design API endpoints for a small task management system."
+},
+{
+ title:"Phase 6 – Django Framework",
+ weeks:"Weeks 19–22",
+ topics:[
+ "Django installation and project structure",
+ "Apps, settings and URL routing",
+ "Views and templates",
+ "Models and ORM",
+ "Migrations and database relationships",
+ "CRUD operations",
+ "Django Admin",
+ "Forms and validation",
+ "Middleware and request lifecycle",
+ "Authentication and authorization",
+ "Sessions and cookies",
+ "Class-based and function-based views",
+ "Static files and media files",
+ "Pagination, filtering and search"
+ ],
+ task:"Build a Django application with authentication and database CRUD."
+},
+{
+ title:"Phase 7 – Django REST Framework",
+ weeks:"Weeks 23–26",
+ topics:[
+ "REST API design and HTTP semantics",
+ "Serializers and validation",
+ "APIView and GenericAPIView",
+ "ViewSets and Routers",
+ "CRUD API development",
+ "Authentication and permissions",
+ "Session authentication and token authentication",
+ "JWT authentication and refresh tokens",
+ "Filtering, searching and ordering",
+ "Pagination and API versioning",
+ "Throttling and rate limiting",
+ "CORS and CSRF",
+ "File uploads and API documentation",
+ "Postman API testing and error responses"
+ ],
+ task:"Build a complete authenticated REST API and test every endpoint."
+},
+{
+ title:"Phase 8 – Testing, Security and Git",
+ weeks:"Weeks 27–29",
+ topics:[
+ "Git init, add, commit, push and pull",
+ "Branches, merge and conflict resolution",
+ "GitHub repositories and README files",
+ "Unit and integration testing",
+ "pytest and Django testing",
+ "API testing and mocking",
+ "Debugging and logging",
+ "OWASP Top 10 fundamentals",
+ "SQL injection and parameterized queries",
+ "XSS, CSRF and authentication security",
+ "Password hashing and secret management",
+ "Code review and documentation"
+ ],
+ task:"Write automated tests and secure the API you developed."
+},
+{
+ title:"Phase 9 – Deployment and Software Engineering",
+ weeks:"Weeks 30–32",
+ topics:[
+ "Linux commands and file permissions",
+ "Processes, threads and memory fundamentals",
+ "Networking and ports",
+ "Docker images and containers",
+ "Dockerfile and Docker Compose",
+ "Production settings and environment variables",
+ "WSGI and ASGI basics",
+ "Reverse proxies and web server basics",
+ "CI/CD and GitHub Actions",
+ "Cloud deployment fundamentals",
+ "Monitoring, logs and backups",
+ "Caching and Redis fundamentals"
+ ],
+ task:"Containerize and deploy your backend project."
+},
+{
+ title:"Phase 10 – System Design and Interview Preparation",
+ weeks:"Weeks 33–36",
+ topics:[
+ "Monolith vs microservices",
+ "Scalability and availability",
+ "Load balancing and caching",
+ "Database scaling fundamentals",
+ "SQL vs NoSQL trade-offs",
+ "Message queues and background tasks",
+ "API design and pagination at scale",
+ "Design a URL shortener",
+ "Design a basic e-commerce backend",
+ "Python and DSA mock interviews",
+ "SQL and Django mock interviews",
+ "Explain projects, architecture and trade-offs",
+ "Resume, GitHub portfolio and job applications"
+ ],
+ task:"Complete mock interviews and present your projects without reading notes."
+}
+];
+
+const dsa = [
+ "Reverse a string",
+ "Check palindrome",
+ "Count vowels and consonants",
+ "Find largest and second largest number",
+ "Find duplicate elements",
+ "Count frequency of elements",
+ "Find missing number",
+ "Two Sum",
+ "Merge two sorted arrays",
+ "Move zeroes to end",
+ "Maximum subarray sum",
+ "Valid parentheses",
+ "Implement stack and queue",
+ "Reverse a linked list",
+ "Binary search",
+ "Merge sort",
+ "Find tree height",
+ "Tree traversal",
+ "BFS and DFS",
+ "Basic dynamic programming problem"
+];
+
+const career = [
+ "Python fundamentals and OOP explained clearly",
+ "At least 40–60 DSA problems solved",
+ "SQL queries and joins practised",
+ "Django application completed",
+ "REST API with authentication completed",
+ "PostgreSQL integrated",
+ "Automated tests written",
+ "GitHub profile with meaningful repositories",
+ "At least two projects with good documentation",
+ "One project deployed",
+ "Able to explain API request lifecycle",
+ "Able to explain security and database choices",
+ "Resume tailored for Backend Developer roles",
+ "Five or more mock interviews completed"
+];
+
+function renderList(items,container){
+ container.innerHTML = items.map((item,i)=>`
+ <label class="task">
+ <input type="checkbox" data-id="${container.id}-${i}">
+ <span>${item}</span>
+ </label>`).join("");
+}
+
+const roadmap=document.getElementById("roadmap");
+
+phases.forEach((phase,index)=>{
+ const section=document.createElement("section");
+ section.className="phase";
+ section.innerHTML=`
+ <div class="phase-title">
+  <h3>${phase.title}</h3>
+  <span class="tag">${phase.weeks}</span>
+ </div>
+ <div class="progress-bg">
+  <div class="progress-fill" id="phase-${index}"></div>
+ </div>
+ <div id="phase-list-${index}"></div>
+ <details>
+  <summary>Practical assignment</summary>
+  <p>${phase.task}</p>
+ </details>`;
+ roadmap.appendChild(section);
+ renderList(phase.topics,section.querySelector("div[id^='phase-list']"));
+});
+
+renderList(dsa,document.getElementById("dsa"));
+renderList(career,document.getElementById("career"));
+
+function update(){
+ const boxes=[...document.querySelectorAll('input[type="checkbox"]')];
+ let done=0;
+ boxes.forEach(box=>{
+  const saved=localStorage.getItem(box.dataset.id)==="true";
+  box.checked=saved;
+  if(saved)done++;
+ });
+ const percent=boxes.length?Math.round(done/boxes.length*100):0;
+ document.getElementById("overall").style.width=percent+"%";
+ document.getElementById("percentage").textContent=percent+"% completed";
+ document.getElementById("count").textContent=
+ done+" of "+boxes.length+" topics completed";
+
+ phases.forEach((phase,index)=>{
+  const list=document.querySelectorAll(`#phase-list-${index} input`);
+  const completed=[...list].filter(x=>x.checked).length;
+  const p=list.length?completed/list.length*100:0;
+  document.getElementById("phase-"+index).style.width=p+"%";
+ });
+}
+
+document.addEventListener("change",e=>{
+ if(e.target.matches('input[type="checkbox"]')){
+  localStorage.setItem(e.target.dataset.id,e.target.checked);
+  update();
+ }
+});
+
+function resetProgress(){
+ if(confirm("Are you sure you want to reset all roadmap progress?")){
+  Object.keys(localStorage).filter(k=>
+   k.startsWith("phase-list-")||
+   k.startsWith("dsa-")||
+   k.startsWith("career-")
+  ).forEach(k=>localStorage.removeItem(k));
+  update();
+ }
+}
+update();
+</script>
+</body>
+</html>
